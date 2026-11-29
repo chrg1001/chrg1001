@@ -66,4 +66,4 @@
 
 ---
 
-![Spotify](https://spotify-recently-played-readme.vercel.app/api?user=31cyq4kzy4e6isqfeofhmqkmeace&count=1&unique=true)
+[![Spotify](https://spotify-recently-played-readme.vercel.app/api?user=31cyq4kzy4e6isqfeofhmqkmeace&count=1&unique=true)](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31cyq4kzy4e6isqfeofhmqkmeace&theme=tokyonight&count=2&unique=1&duration=1&username=off&footer=wave)
