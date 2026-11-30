@@ -17,17 +17,21 @@ defaults:
 
 jobs:
   generate-summary-cards:
-    runs-on: ubuntu-latest
+    name: Generate Summary Cards
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # 生成したカードを push するため
     steps:
       - name: Checkout repository
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked] 生成したカードを push するため
 
       - name: Generate profile summary cards
         uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
-          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }} # zizmor: ignore[secrets-outside-env]
         with:
           USERNAME: ${{ github.repository_owner }}
           BRANCH_NAME: main
